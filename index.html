@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ashok ❤️ Vijaya Wedding</title>
+
+<style>
+body {
+  margin:0;
+  font-family:'Georgia', serif;
+  text-align:center;
+  background: linear-gradient(to right, #fff5e6, #ffe0cc);
+}
+
+.container {
+  padding:40px;
+}
+
+h1 {
+  color:#b76e79;
+}
+
+.card {
+  background:white;
+  padding:25px;
+  margin:20px auto;
+  max-width:450px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* SLIDE ANIMATION */
+.slide-out {
+  opacity:0;
+  transform: translateY(-40px);
+  transition: all 0.5s;
+}
+
+.slide-in {
+  opacity:1;
+  transform: translateY(0);
+  transition: all 0.5s;
+}
+
+#countdown {
+  color:#e91e63;
+  font-size:20px;
+}
+
+.btn {
+  padding:10px 20px;
+  background:#e91e63;
+  color:white;
+  text-decoration:none;
+  border-radius:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- 🎶 MUSIC -->
+<audio id="bgMusic">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Ashok ❤️ Vijaya</h1>
+<p>With love, we invite you 💍</p>
+
+<p>🎶 Tap anywhere to start music</p>
+
+<div id="countdown"></div>
+
+<!-- 🎬 SLIDESHOW -->
+<div id="slideContainer" class="card">
+  <h2 id="slideTitle"></h2>
+  <p id="slideText"></p>
+</div>
+
+<!-- 💌 RSVP -->
+<div class="card">
+<h2>RSVP</h2>
+<input type="text" placeholder="Your Name"><br><br>
+<select>
+<option>Will you attend?</option>
+<option>Yes</option>
+<option>No</option>
+</select><br><br>
+<button class="btn" onclick="alert('Thank you ❤️')">Submit</button>
+</div>
+
+</div>
+
+<script>
+
+// 🎶 MUSIC FIX
+var music = document.getElementById("bgMusic");
+
+music.addEventListener("loadedmetadata", function() {
+  music.currentTime = 100;
+});
+
+music.addEventListener("ended", function() {
+  music.currentTime = 100;
+  music.play();
+});
+
+window.addEventListener("load", function() {
+  music.play().catch(()=>{});
+});
+
+document.addEventListener("click", function() {
+  music.play();
+}, { once: true });
+
+
+// ⏳ COUNTDOWN
+var countDate = new Date("April 29, 2026 11:09:00").getTime();
+
+setInterval(function() {
+  var now = new Date().getTime();
+  var gap = countDate - now;
+
+  var d = Math.floor(gap / (1000*60*60*24));
+  var h = Math.floor((gap % (1000*60*60*24)) / (1000*60*60));
+  var m = Math.floor((gap % (1000*60*60)) / (1000*60));
+  var s = Math.floor((gap % (1000*60)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+    "Wedding in: " + d + "d " + h + "h " + m + "m " + s + "s";
+}, 1000);
+
+
+// 🎬 SLIDES (MAIN PART)
+var slides = [
+  {
+    title: "Ashok ❤️ Vijaya",
+    text: "We are getting married 💍"
+  },
+  {
+    title: "Wedding Ceremony 🛕",
+    text: "April 29, 2026 | 11:09 AM | Dwaraka Tirumala"
+  },
+  {
+    title: "Reception 🎉",
+    text: "May 3, 2026 | Visakhapatnam"
+  },
+  {
+    title: "Our Memories 📸",
+    text: "Beautiful moments ❤️"
+  },
+  {
+    title: "Will you attend? 💌",
+    text: "We are waiting for you!"
+  }
+];
+
+var i = 0;
+var container = document.getElementById("slideContainer");
+
+function showSlide() {
+  container.classList.add("slide-out");
+
+  setTimeout(function() {
+    document.getElementById("slideTitle").innerHTML = slides[i].title;
+    document.getElementById("slideText").innerHTML = slides[i].text;
+
+    container.classList.remove("slide-out");
+    container.classList.add("slide-in");
+
+    i = (i + 1) % slides.length;
+  }, 500);
+}
+
+showSlide();
+setInterval(showSlide, 3000);
+
+</script>
+
+</body>
+</html>
